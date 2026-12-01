@@ -40,7 +40,8 @@
   }
 
   /* 第1页：包装 + 标题 */
-  .p1{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+  .p1{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;min-width:0}
+  .intro{min-width:0}
   .pack-wrap{position:relative;width:min(330px,80%);margin:0 auto;transform-style:preserve-3d;transition:transform .18s ease-out}
   .pack-card{
     border-radius:22px;overflow:hidden;
@@ -123,14 +124,66 @@
     background:linear-gradient(135deg,var(--gold),#f6ddb0);padding:15px 34px;border-radius:999px;box-shadow:0 12px 30px rgba(232,196,137,.3)}
 
   @media (max-width:900px){
-    .page{inset:80px 18px 130px;overflow-y:auto}
-    .p1{grid-template-columns:1fr;gap:18px}
-    .pack-wrap{width:210px}
-    .intro h2{font-size:26px}
-    .cards{grid-template-columns:1fr}
-    .control{gap:10px;padding:10px 14px}
-    .now{min-width:80px}
-    .dots{left:18px;bottom:150px}
+    /* 顶部栏：收窄、隐藏长副标题，避免压住内容 */
+    header{padding:12px 16px;gap:6px;align-items:flex-start;flex-direction:column}
+    .brand{gap:8px;flex:1 1 auto;min-width:0;width:100%}
+    .brand h1{font-size:15px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand small{display:none}
+    .badge{font-size:10px;padding:5px 10px;white-space:normal;flex:0 0 auto;text-align:left;line-height:1.3}
+
+    /* 页面：相对视口留边，页内滚动，从顶部排布，不写死高度 */
+    html,body{overflow-x:hidden}
+    .pages{padding:88px 16px 180px;height:100%;max-width:100%;width:100%;margin:0 auto}
+    .page{left:16px;right:16px;top:88px;bottom:180px;width:auto;max-width:calc(100vw - 32px);overflow-y:auto;overflow-x:hidden;justify-content:flex-start;gap:18px;padding:4px 2px}
+    .p1,.intro,.head,.cards,.card{width:100%;max-width:100%}
+    .intro p,.intro li,.head p,.card p,.flavor-note{overflow-wrap:break-word;word-break:break-word}
+
+    /* 第1页单列 */
+    .p1{grid-template-columns:1fr;gap:20px;align-items:start}
+    .pack-wrap{width:min(230px,74%);margin:0 auto}
+    .float-chip{font-size:11px;padding:8px 11px}
+    .float-chip b{font-size:13px}
+    .chip-a{top:4%;left:0}
+    .chip-b{bottom:8%;right:0}
+    .intro .kicker{margin-bottom:10px}
+    .intro h2{font-size:clamp(22px,6vw,28px)}
+    .intro p{font-size:13px;line-height:1.7}
+    .intro ul{margin-top:14px;gap:9px}
+    .intro li{font-size:13px}
+
+    /* 第2、3页卡片单列 */
+    .head h2{font-size:clamp(20px,5.5vw,26px)}
+    .head p{font-size:13px}
+    .cards{grid-template-columns:1fr;gap:12px;min-width:0}
+    .card{padding:18px 18px;min-width:0}
+    .head{min-width:0}
+    .card .icon{width:44px;height:44px;margin-bottom:12px;font-size:20px}
+    .card h3{font-size:16px}
+    .card p{font-size:12.5px}
+    .flavor-note{font-size:13px}
+
+    /* 字幕：不透明胶囊条，浮在控制条上方，不与列表文字重叠 */
+    .caption{z-index:7;bottom:92px;max-width:92vw;font-size:13px;line-height:1.5;
+      background:rgba(13,22,34,.88);border:1px solid var(--line);border-radius:14px;padding:8px 14px;backdrop-filter:blur(10px)}
+
+    /* 控制条：紧凑单行，收窄间距 */
+    .control{gap:6px;padding:9px 10px;bottom:16px;max-width:94vw;border-radius:20px;flex-wrap:nowrap}
+    .control .btn{width:32px;height:32px}
+    .now{min-width:0;flex:1;overflow:hidden}
+    .now .label{display:none}
+    .now .title{font-size:12px}
+    .progress{min-width:30px;flex:1}
+    .pager{font-size:12px;flex:0 0 auto;white-space:nowrap}
+    /* 移动端隐藏左侧竖排圆点（控制条已含翻页与页码） */
+    .dots{display:none}
+  }
+
+  @media (max-width:560px){
+    .intro h2{font-size:21px}
+    .head h2{font-size:19px}
+    .pack-wrap{width:min(200px,70%)}
+    .control{border-radius:18px;gap:5px;padding:9px 10px}
+    .progress{display:none}
   }
 </style>
 </head>
